@@ -119,6 +119,7 @@ var annotated_dup =
         [ "Impl", "structmanifold_1_1_polygon_triangulator_1_1_impl.html", null ]
       ] ],
       [ "Box", "structmanifold_1_1_box.html", "structmanifold_1_1_box" ],
+      [ "CircularQuality", "structmanifold_1_1_circular_quality.html", "structmanifold_1_1_circular_quality" ],
       [ "CrossSection", "classmanifold_1_1_cross_section.html", "classmanifold_1_1_cross_section" ],
       [ "ExecutionContext", "classmanifold_1_1_execution_context.html", "classmanifold_1_1_execution_context" ],
       [ "ExecutionParams", "group___debug.html#structmanifold_1_1_execution_params", "group___debug_structmanifold_1_1_execution_params" ],
@@ -126,7 +127,6 @@ var annotated_dup =
       [ "MeshGLP", "structmanifold_1_1_mesh_g_l_p.html", "structmanifold_1_1_mesh_g_l_p" ],
       [ "PathImpl", "structmanifold_1_1_path_impl.html", null ],
       [ "PolyVert", "group___structs.html#structmanifold_1_1_poly_vert", "group___structs_structmanifold_1_1_poly_vert" ],
-      [ "Quality", "classmanifold_1_1_quality.html", "classmanifold_1_1_quality" ],
       [ "RayHit", "group___structs.html#structmanifold_1_1_ray_hit", "group___structs_structmanifold_1_1_ray_hit" ],
       [ "Rect", "structmanifold_1_1_rect.html", "structmanifold_1_1_rect" ],
       [ "Timer", "structmanifold_1_1_timer.html", null ],

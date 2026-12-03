@@ -105,8 +105,8 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Axis-aligned 3D box, primarily for bounding.  <a href="structmanifold_1_1_box.html#details">More...</a><br /></td></tr>
 <tr class="memitem:Rect" id="r_Rect"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structmanifold_1_1_rect.html">Rect</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Axis-aligned 2D box, primarily for bounding.  <a href="structmanifold_1_1_rect.html#details">More...</a><br /></td></tr>
-<tr class="memitem:Quality" id="r_Quality"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classmanifold_1_1_quality.html">Quality</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">These static properties control how circular shapes are quantized by default on construction.  <a href="classmanifold_1_1_quality.html#details">More...</a><br /></td></tr>
+<tr class="memitem:CircularQuality" id="r_CircularQuality"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structmanifold_1_1_circular_quality.html">CircularQuality</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Controls how circular shapes are quantized on construction. Pass one to <a class="el" href="classmanifold_1_1_cross_section.html#aefd23d6f50d8950751583180d4867a44">CrossSection::Circle()</a>, <a class="el" href="classmanifold_1_1_cross_section.html#a8f30a6fe3351a8a1a7fec6c7b3cb7c1f">CrossSection::Offset()</a>, <a class="el" href="classmanifold_1_1_manifold.html#a421d0654cd84b5e9247d016e312b530c">Manifold::Cylinder()</a>, <a class="el" href="classmanifold_1_1_manifold.html#a3ac76da006069269f45a69faba4aea31">Manifold::Sphere()</a>, and <a class="el" href="classmanifold_1_1_manifold.html#a8d93a51d679579e50af9b5a6d6f3a58f">Manifold::Revolve()</a>.  <a href="structmanifold_1_1_circular_quality.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
@@ -135,15 +135,6 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#ggaef400c43b34e3ecc3f7b342aa821395dae4396f81cd926bb129ccf3c147c64514">Miter</a>
 , <a class="el" href="#ggaef400c43b34e3ecc3f7b342aa821395da1b9ae4ca6d43fc984af318046e1e7bb5">Bevel</a>
  }</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
-Variables</h2></td></tr>
-<tr class="memitem:ga1c4fa5acf50c2134c48a3914ecb1520d" id="r_ga1c4fa5acf50c2134c48a3914ecb1520d"><td class="memItemLeft"><a id="ga1c4fa5acf50c2134c48a3914ecb1520d" name="ga1c4fa5acf50c2134c48a3914ecb1520d"></a>
-constexpr int&#160;</td><td class="memItemRight"><b>DEFAULT_SEGMENTS</b> = 0</td></tr>
-<tr class="memitem:gab2e0139af496dd06444656aa40957f45" id="r_gab2e0139af496dd06444656aa40957f45"><td class="memItemLeft"><a id="gab2e0139af496dd06444656aa40957f45" name="gab2e0139af496dd06444656aa40957f45"></a>
-constexpr double&#160;</td><td class="memItemRight"><b>DEFAULT_ANGLE</b> = 10.0</td></tr>
-<tr class="memitem:ga6186f3f519bdc9f3703f5f8abf21e1e6" id="r_ga6186f3f519bdc9f3703f5f8abf21e1e6"><td class="memItemLeft"><a id="ga6186f3f519bdc9f3703f5f8abf21e1e6" name="ga6186f3f519bdc9f3703f5f8abf21e1e6"></a>
-constexpr double&#160;</td><td class="memItemRight"><b>DEFAULT_LENGTH</b> = 1.0</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Miscellaneous data structures for interfacing with this library. </p>
@@ -193,11 +184,19 @@ ID or index into another vertex vector. </td></tr>
 </div><table class="fieldtable">
 <tr><th colspan="3">Class Members</th></tr>
 <tr><td class="fieldtype">
-<a id="a46de78de02bc26b0f04d09b055b9ff4c" name="a46de78de02bc26b0f04d09b055b9ff4c"></a>uint64_t</td>
+<a id="af1ad6bcae23c39b0b181b4ab163f70c4" name="af1ad6bcae23c39b0b181b4ab163f70c4"></a>uint32_t</td>
+<td class="fieldname">
+originalID = 0</td>
+<td class="fielddoc">
+<p>The originalID of the input mesh the hit triangle came from, as in <a class="el" href="structmanifold_1_1_mesh_g_l_p.html#aa67d01a9b240154a754945eca9fca3e0">MeshGL::runOriginalID</a>. It is 0 if that mesh was not tracked, e.g. a primitive that never went through AsOriginal(). </p>
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a43667640aa9749bc6c610638e01b0bc8" name="a43667640aa9749bc6c610638e01b0bc8"></a>uint32_t</td>
 <td class="fieldname">
 faceID = 0</td>
 <td class="fielddoc">
-The triangle index that was hit. </td></tr>
+<p>The faceID the hit triangle got from its input mesh, as in <a class="el" href="structmanifold_1_1_mesh_g_l_p.html#ad1ba52e9b88c6ad61e719a7ae1b0f66b">MeshGL::faceID</a>. It is 0 if that mesh had no faceID. </p>
+</td></tr>
 <tr><td class="fieldtype">
 <a id="a79b8e036dca6911e3295a47d99f21f43" name="a79b8e036dca6911e3295a47d99f21f43"></a>double</td>
 <td class="fieldname">
@@ -222,7 +221,7 @@ The geometric face normal at the hit. </td></tr>
 <td class="fieldname">
 crossing = 0</td>
 <td class="fielddoc">
-<p>+1 if the ray enters the solid here, -1 if it exits. Summing these along the ray gives the change in winding number from origin to endpoint. Prefer this over the sign of dot(normal, direction), which can disagree with the mesh's internal crossing in degenerate cases. A ray grazing a vertex or edge can return a +1/-1 pair at the same distance; such ties are ordered by faceID. </p>
+<p>+1 if the ray enters the solid here, -1 if it exits. Summing these along the ray gives the change in winding number from origin to endpoint. Prefer this over the sign of dot(normal, direction), which can disagree with the mesh's internal crossing in degenerate cases. A ray grazing a vertex or edge can return a +1/-1 pair at the same distance. Such ties are returned in a deterministic order. </p>
 </td></tr>
 </table>
 
